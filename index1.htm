@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biznesi Im - Panel Administrimi</title>
+    <style>
+        /* Stilet themelore */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header dhe navigacioni */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        
+        .admin-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Panel Administrimi */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .admin-content {
+            background-color: white;
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-title {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .admin-tab.active {
+            border-bottom: 3px solid #3498db;
+            color: #3498db;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .gallery-item-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        /* Seksioni Hero */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Seksioni Rreth Nesh */
+        .about {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Galeria */
+        .gallery {
+            padding: 80px 0;
+        }
+        
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #7f8c8d;
+            transition: all 0.3s;
+            border-radius: 30px;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            background-color: white;
+            position: relative;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .gallery-text {
+            padding: 20px;
+        }
+        
+        .gallery-text h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .gallery-text p {
+            color: #7f8c8d;
+        }
+        
+        /* Seksioni i Shërbimeve */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        /* Seksioni i Kontaktit */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+            color: #3498db;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #3498db;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .about-image, .about-text, .contact-info, .contact-form {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dhe Navigacioni -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Biznesi<span>Im</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Kryefaqja</a></li>
+                    <li><a href="#about">Rreth Nesh</a></li>
+                    <li><a href="#gallery">Galeria</a></li>
+                    <li><a href="#services">Shërbimet</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </nav>
+            <button class="admin-btn" id="openAdmin">Panel Administrimi</button>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </header>
+
+    <!-- Panel Administrimi -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2 class="admin-title">Panel Administrimi</h2>
+                <button class="close-admin" id="closeAdmin">×</button>
+            </div>
+            
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="hero">Seksioni Hero</div>
+                <div class="admin-tab" data-tab="about">Rreth Nesh</div>
+                <div class="admin-tab" data-tab="gallery">Galeria</div>
+                <div class="admin-tab" data-tab="services">Shërbimet</div>
+                <div class="admin-tab" data-tab="contact">Kontakt</div>
+            </div>
+            
+            <!-- Tab për Seksionin Hero -->
+            <div class="tab-content active" id="hero-tab">
+                <h3>Modifiko Seksionin Hero</h3>
+                <div class="form-group">
+                    <label for="hero-title">Titulli</label>
+                    <input type="text" id="hero-title" class="form-control" value="Reklamoni Biznesin Tuaj Përmes Fotove">
+                </div>
+                <div class="form-group">
+                    <label for="hero-description">Përshkrimi</label>
+                    <textarea id="hero-description" class="form-control">Ne ofrojmë zgjidhje kreative për të promovuar biznesin tuaj përmes fotove të cilësisë së lartë dhe dizajnit profesional.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="hero-image">Fotografia e Background</label>
+                    <input type="file" id="hero-image" class="form-control" accept="image/*">
+                    <img id="hero-preview" class="image-preview" src="">
+                </div>
+                <button class="btn" id="save-hero">Ruaj Ndryshimet</button>
+            </div>
+            
+            <!-- Tab për Seksionin Rreth Nesh -->
+            <div class="tab-content" id="about-tab">
+                <h3>Modifiko Seksionin Rreth Nesh</h3>
+                <div class="form-group">
+                    <label for="about-title">Titulli</label>
+                    <input type="text" id="about-title" class="form-control" value="Rreth Nesh">
+                </div>
+                <div class="form-group">
+                    <label for="about-subtitle">Nëntitulli</label>
+                    <input type="text" id="about-subtitle" class="form-control" value="Njohuni më mirë me biznesin tonë dhe vlerat tona themelore">
+                </div>
+                <div class="form-group">
+                    <label for="about-content-title">Titulli i Përmbajtjes</label>
+                    <input type="text" id="about-content-title" class="form-control" value="Përvoja jonë në industrinë e fotografisë">
+                </div>
+                <div class="form-group">
+                    <label for="about-content">Përmbajtja</label>
+                    <textarea id="about-content" class="form-control" rows="6">Biznesi Im është krijuar me pasion për fotografinë dhe dëshirën për të ndihmuar bizneset të shfaqin potencialin e tyre të vërtetë përmes imazheve të fuqishme. Me më shumë se 10 vjet përvojë në industri, ne kemi punuar me klientë të ndryshëm, nga biznese të vogla deri te korporata të mëdha.
+
+Fokusi ynë kryesor është të kapim thelbin e biznesit tuaj dhe ta përcjellim atë në mënyrë vizuale për audiencën tuaj të synuar. Ne besojmë se çdo biznes ka një histori unike për të treguar, dhe ne jemi këtu për ta ndihmuar atë histori të dalë në pah.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="about-image">Fotografia</label>
+                    <input type="file" id="about-image" class="form-control" accept="image/*">
+                    <img id="about-preview" class="image-preview" src="">
+                </div>
+                <button class="btn" id="save-about">Ruaj Ndryshimet</button>
+            </div>
+            
+            <!-- Tab për Galerinë -->
+            <div class="tab-content" id="gallery-tab">
+                <h3>Menaxho Galerinë</h3>
+                
+                <div class="form-group">
+                    <h4>Shto Foto të Re</h4>
+                    <label for="gallery-image">Fotografia</label>
+                    <input type="file" id="gallery-image" class="form-control" accept="image/*">
+                    <img id="gallery-preview" class="image-preview" src="">
+                    
+                    <label for="gallery-title">Titulli</label>
+                    <input type="text" id="gallery-title" class="form-control" placeholder="Titulli i fotos">
+                    
+                    <label for="gallery-description">Përshkrimi</label>
+                    <textarea id="gallery-description" class="form-control" placeholder="Përshkrimi i fotos"></textarea>
+                    
+                    <label for="gallery-category">Kategoria</label>
+                    <select id="gallery-category" class="form-control">
+                        <option value="portret">Portret</option>
+                        <option value="produkt">Produkt</option>
+                        <option value="event">Event</option>
+                        <option value="natyre">Natyre</option>
+                    </select>
+                    
+                    <button class="btn" id="add-gallery-item" style="margin-top: 15px;">Shto Foto</button>
+                </div>
+                
+                <div class="form-group">
+                    <h4>Foto Ekzistuese</h4>
+                    <div id="gallery-items-list">
+                        <!-- Foto të ekzistuara do të shfaqen këtu -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab për Shërbimet -->
+            <div class="tab-content" id="services-tab">
+                <h3>Menaxho Shërbimet</h3>
+                
+                <div class="form-group">
+                    <h4>Shto Shërbim të Ri</h4>
+                    <label for="service-icon">Ikona (Emoji)</label>
+                    <input type="text" id="service-icon" class="form-control" placeholder="📸">
+                    
+                    <label for="service-title">Titulli</label>
+                    <input type="text" id="service-title" class="form-control" placeholder="Titulli i shërbimit">
+                    
+                    <label for="service-description">Përshkrimi</label>
+                    <textarea id="service-description" class="form-control" placeholder="Përshkrimi i shërbimit"></textarea>
+                    
+                    <button class="btn" id="add-service" style="margin-top: 15px;">Shto Shërbim</button>
+                </div>
+                
+                <div class="form-group">
+                    <h4>Shërbimet Ekzistuese</h4>
+                    <div id="services-list">
+                        <!-- Shërbimet ekzistuese do të shfaqen këtu -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab për Kontakt -->
+            <div class="tab-content" id="contact-tab">
+                <h3>Modifiko Informacionet e Kontaktit</h3>
+                <div class="form-group">
+                    <label for="contact-address">Adresa</label>
+                    <input type="text" id="contact-address" class="form-control" value="Rr. 'Dëshmorët e Kombit', Nr. 123, Tirana, Albania">
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Telefoni</label>
+                    <input type="text" id="contact-phone" class="form-control" value="+355 4X XXX XXXX">
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" class="form-control" value="info@biznesim.com">
+                </div>
+                <div class="form-group">
+                    <label for="contact-hours">Orari i Punës</label>
+                    <textarea id="contact-hours" class="form-control">E Hënë - E Premte: 8:00 - 18:00
+E Shtunë: 9:00 - 14:00</textarea>
+                </div>
+                <button class="btn" id="save-contact">Ruaj Ndryshimet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Përmbajtja kryesore e faqes -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 id="hero-title-display">Reklamoni Biznesin Tuaj Përmes Fotove</h1>
+            <p id="hero-description-display">Ne ofrojmë zgjidhje kreative për të promovuar biznesin tuaj përmes fotove të cilësisë së lartë dhe dizajnit profesional.</p>
+            <a href="#gallery" class="btn">Shiko Galerinë</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="about-title-display">Rreth Nesh</h2>
+                <p id="about-subtitle-display">Njohuni më mirë me biznesin tonë dhe vlerat tona themelore</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 id="about-content-title-display">Përvoja jonë në industrinë e fotografisë</h3>
+                    <p id="about-content-display">Biznesi Im është krijuar me pasion për fotografinë dhe dëshirën për të ndihmuar bizneset të shfaqin potencialin e tyre të vërtetë përmes imazheve të fuqishme. Me më shumë se 10 vjet përvojë në industri, ne kemi punuar me klientë të ndryshëm, nga biznese të vogla deri te korporata të mëdha.<br><br>Fokusi ynë kryesor është të kapim thelbin e biznesit tuaj dhe ta përcjellim atë në mënyrë vizuale për audiencën tuaj të synuar. Ne besojmë se çdo biznes ka një histori unike për të treguar, dhe ne jemi këtu për ta ndihmuar atë histori të dalë në pah.</p>
+                    <a href="#contact" class="btn">Na Kontaktoni</a>
+                </div>
+                <div class="about-image">
+                    <img id="about-image-display" src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ekipi ynë në punë">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeria Jonë</h2>
+                <p>Eksploroni disa nga punimet tona më të fundit dhe më të mira</p>
+            </div>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Të Gjitha</button>
+                <button class="filter-btn" data-filter="portret">Portret</button>
+                <button class="filter-btn" data-filter="produkt">Produkt</button>
+                <button class="filter-btn" data-filter="event">Evente</button>
+                <button class="filter-btn" data-filter="natyre">Natyre</button>
+            </div>
+            <div class="gallery-grid" id="gallery-display">
+                <!-- Fotot e galerisë do të shfaqen këtu -->
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Shërbimet Tona</h2>
+                <p>Ofrojmë një gamë të gjerë shërbimesh fotografike për nevojat e biznesit tuaj</p>
+            </div>
+            <div class="services-grid" id="services-display">
+                <!-- Shërbimet do të shfaqen këtu -->
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Na Kontaktoni</h2>
+                <p>Jeni të interesuar për shërbimet tona? Na kontaktoni tani për një konsultim falas</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Adresa Jonë</h3>
+                            <p id="contact-address-display">Rr. "Dëshmorët e Kombit", Nr. 123<br>Tirana, Albania</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>Telefoni</h3>
+                            <p id="contact-phone-display">+355 4X XXX XXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p id="contact-email-display">info@biznesim.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <h3>Orari i Punës</h3>
+                            <p id="contact-hours-display">E Hënë - E Premte: 8:00 - 18:00<br>E Shtunë: 9:00 - 14:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Emri i Plotë</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subjekti</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mesazhi</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Dërgo Mesazhin</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Biznesi Im</h3>
+                    <p>Biznesi Im ofron shërbime fotografike profesionale për bizneset që duan të përmirësojnë prezencën e tyre vizuale në treg.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Instagram">ig</a>
+                        <a href="#" title="Twitter">t</a>
+                        <a href="#" title="LinkedIn">in</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Lidhje të Shpejta</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Kryefaqja</a></li>
+                        <li><a href="#about">Rreth Nesh</a></li>
+                        <li><a href="#gallery">Galeria</a></li>
+                        <li><a href="#services">Shërbimet</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Shërbimet Tona</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Fotografi Produkti</a></li>
+                        <li><a href="#">Fotografi Portreti</a></li>
+                        <li><a href="#">Fotografi e Ambienteve</a></li>
+                        <li><a href="#">Fotografi Eventesh</a></li>
+                        <li><a href="#">Editim Fotosh</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Abonohuni në newsletter-in tonë për të marrë lajmet dhe ofertat më të fundit.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email-i juaj" class="form-control" style="margin-bottom: 10px;">
+                        <button type="submit" class="btn" style="width: 100%;">Abonohu</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Biznesi Im. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Të dhënat fillestare për galerinë
+        let galleryItems = [
+            {
+                id: 1,
+                title: "Portret Profesional",
+                description: "Fotografi portreti për profilin profesional të klientit tonë në industrinë e teknologjisë.",
+                category: "portret",
+                image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 2,
+                title: "Kufje Premium",
+                description: "Fotografi produkti për kufjet e reja të lansuara nga kompania jonë e pajisjeve audio.",
+                category: "produkt",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 3,
+                title: "Konferencë Biznesi",
+                description: "Dokumentimi vizual i konferencës vjetore të biznesit të klientit tonë në industrinë financiare.",
+                category: "event",
+                image: "https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 4,
+                title: "Peizazh Natyror",
+                description: "Fotografi e peizazhit natyror për kampanjën e re mjedisore të klientit tonë.",
+                category: "natyre",
+                image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 5,
+                title: "Orë Elegante",
+                description: "Fotografi produkti për koleksionin e ri të orëve të biznesit tonë të aksesorëve të modës.",
+                category: "produkt",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 6,
+                title: "Portret në Zyrë",
+                description: "Fotografi portreti për CEO-n e kompanisë së klientit tonë në ambientin e punës.",
+                category: "portret",
+                image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        ];
+
+        // Të dhënat fillestare për shërbimet
+        let services = [
+            {
+                id: 1,
+                icon: "📸",
+                title: "Fotografi Produkti",
+                description: "Fotografi profesionale për produktet tuaja që theksojnë cilësitë dhe veçoritë e tyre."
+            },
+            {
+                id: 2,
+                icon: "👥",
+                title: "Fotografi Portreti",
+                description: "Portrete profesionale për stafin drejtues dhe punonjësit e kompanisë suaj."
+            },
+            {
+                id: 3,
+                icon: "🏢",
+                title: "Fotografi e Ambienteve",
+                description: "Fotografi të ambienteve të punës për të treguar kulturën dhe infrastrukturën e kompanisë."
+            },
+            {
+                id: 4,
+                icon: "🎉",
+                title: "Fotografi Eventesh",
+                description: "Dokumentim vizual i eventeve, konferencave dhe aktiviteteve të kompanisë suaj."
+            },
+            {
+                id: 5,
+                icon: "✈️",
+                title: "Fotografi Marketingu",
+                description: "Fotografi të specializuara për kampanjat tuaja të marketingut dhe reklamave."
+            },
+            {
+                id: 6,
+                icon: "🖼️",
+                title: "Editim Fotosh",
+                description: "Editim profesional i fotove për të përmirësuar dhe përshtatur imazhet tuaja."
+            }
+        ];
+
+        // Funksioni për shfaqjen e galerisë
+        function renderGallery() {
+            const galleryDisplay = document.getElementById('gallery-display');
+            galleryDisplay.innerHTML = '';
+            
+            galleryItems.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.setAttribute('data-category', item.category);
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="gallery-img">
+                    <div class="gallery-text">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                `;
+                galleryDisplay.appendChild(galleryItem);
+            });
+            
+            // Përditëso listën e fotove në panelin e administrimit
+            renderGalleryAdminList();
+        }
+
+        // Funksioni për shfaqjen e shërbimeve
+        function renderServices() {
+            const servicesDisplay = document.getElementById('services-display');
+            servicesDisplay.innerHTML = '';
+            
+            services.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    <div class="service-icon">${service.icon}</div>
+                    <h3>${service.title}</h3>
+                    <p>${service.description}</p>
+                `;
+                servicesDisplay.appendChild(serviceCard);
+            });
+            
+            // Përditëso listën e shërbimeve në panelin e administrimit
+            renderServicesAdminList();
+        }
+
+        // Funksioni për shfaqjen e listës së fotove në panelin e administrimit
+        function renderGalleryAdminList() {
+            const galleryItemsList = document.getElementById('gallery-items-list');
+            galleryItemsList.innerHTML = '';
+            
+            galleryItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'gallery-admin-item';
+                itemElement.style.border = '1px solid #ddd';
+                itemElement.style.padding = '15px';
+                itemElement.style.marginBottom = '15px';
+                itemElement.style.borderRadius = '5px';
+                
+                itemElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="${item.image}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 5px;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px;">${item.title}</h4>
+                            <p style="margin: 0 0 5px; color: #7f8c8d;">${item.description}</p>
+                            <span style="background: #3498db; color: white; padding: 3px 8px; border-radius: 15px; font-size: 12px;">${item.category}</span>
+                        </div>
+                        <div class="gallery-item-controls">
+                            <button class="btn btn-danger" data-id="${item.id}">Fshi</button>
+                        </div>
+                    </div>
+                `;
+                
+                galleryItemsList.appendChild(itemElement);
+            });
+            
+            // Shto event listeners për butonat e fshirjes
+            document.querySelectorAll('.gallery-item-controls .btn-danger').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteGalleryItem(id);
+                });
+            });
+        }
+
+        // Funksioni për shfaqjen e listës së shërbimeve në panelin e administrimit
+        function renderServicesAdminList() {
+            const servicesList = document.getElementById('services-list');
+            servicesList.innerHTML = '';
+            
+            services.forEach(service => {
+                const serviceElement = document.createElement('div');
+                serviceElement.className = 'service-admin-item';
+                serviceElement.style.border = '1px solid #ddd';
+                serviceElement.style.padding = '15px';
+                serviceElement.style.marginBottom = '15px';
+                serviceElement.style.borderRadius = '5px';
+                
+                serviceElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 30px;">${service.icon}</div>
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px;">${service.title}</h4>
+                            <p style="margin: 0; color: #7f8c8d;">${service.description}</p>
+                        </div>
+                        <div class="service-item-controls">
+                            <button class="btn btn-danger" data-id="${service.id}">Fshi</button>
+                        </div>
+                    </div>
+                `;
+                
+                servicesList.appendChild(serviceElement);
+            });
+            
+            // Shto event listeners për butonat e fshirjes
+            document.querySelectorAll('.service-item-controls .btn-danger').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteService(id);
+                });
+            });
+        }
+
+        // Funksioni për fshirjen e një fotografie nga galeria
+        function deleteGalleryItem(id) {
+            galleryItems = galleryItems.filter(item => item.id !== id);
+            renderGallery();
+        }
+
+        // Funksioni për fshirjen e një shërbimi
+        function deleteService(id) {
+            services = services.filter(service => service.id !== id);
+            renderServices();
+        }
+
+        // Funksioni për shtimin e një fotografie të re në galeri
+        function addGalleryItem(title, description, category, imageUrl) {
+            const newId = galleryItems.length > 0 ? Math.max(...galleryItems.map(item => item.id)) + 1 : 1;
+            const newItem = {
+                id: newId,
+                title,
+                description,
+                category,
+                image: imageUrl
+            };
+            
+            galleryItems.push(newItem);
+            renderGallery();
+        }
+
+        // Funksioni për shtimin e një shërbimi të ri
+        function addService(icon, title, description) {
+            const newId = services.length > 0 ? Math.max(...services.map(service => service.id)) + 1 : 1;
+            const newService = {
+                id: newId,
+                icon,
+                title,
+                description
+            };
+            
+            services.push(newService);
+            renderServices();
+        }
+
+        // Funksioni për parashikimin e imazhit
+        function setupImagePreview(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            input.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.addEventListener('load', function() {
+                        preview.src = this.result;
+                        preview.style.display = 'block';
+                    });
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Inicializimi kur faqja të jetë e ngarkuar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Shfaq galerinë dhe shërbimet fillestare
+            renderGallery();
+            renderServices();
+            
+            // Panel Administrimi
+            const adminPanel = document.getElementById('adminPanel');
+            const openAdminBtn = document.getElementById('openAdmin');
+            const closeAdminBtn = document.getElementById('closeAdmin');
+            
+            // Hap panelin e administrimit
+            openAdminBtn.addEventListener('click', function() {
+                adminPanel.style.display = 'block';
+            });
+            
+            // Mbylle panelin e administrimit
+            closeAdminBtn.addEventListener('click', function() {
+                adminPanel.style.display = 'none';
+            });
+            
+            // Menaxho tabs në panelin e administrimit
+            const adminTabs = document.querySelectorAll('.admin-tab');
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Hiq klasën active nga të gjitha tabs
+                    adminTabs.forEach(t => t.classList.remove('active'));
+                    // Shto klasën active në tab-in e klikuar
+                    this.classList.add('active');
+                    
+                    // Hiq klasën active nga të gjitha përmbajtjet e tabs
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Shfaq përmbajtjen e tab-it të zgjedhur
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Konfiguro parashikimin e imazheve
+            setupImagePreview('hero-image', 'hero-preview');
+            setupImagePreview('about-image', 'about-preview');
+            setupImagePreview('gallery-image', 'gallery-preview');
+            
+            // Ruaj ndryshimet në seksionin Hero
+            document.getElementById('save-hero').addEventListener('click', function() {
+                const title = document.getElementById('hero-title').value;
+                const description = document.getElementById('hero-description').value;
+                
+                document.getElementById('hero-title-display').textContent = title;
+                document.getElementById('hero-description-display').textContent = description;
+                
+                // Nëse ka imazh të ri, përditësoje atë
+                const imageInput = document.getElementById('hero-image');
+                if (imageInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.querySelector('.hero').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(${e.target.result})`;
+                    };
+                    reader.readAsDataURL(imageInput.files[0]);
+                }
+                
+                alert('Ndryshimet në seksionin Hero u ruajtën me sukses!');
+            });
+            
+            // Ruaj ndryshimet në seksionin Rreth Nesh
+            document.getElementById('save-about').addEventListener('click', function() {
+                const title = document.getElementById('about-title').value;
+                const subtitle = document.getElementById('about-subtitle').value;
+                const contentTitle = document.getElementById('about-content-title').value;
+                const content = document.getElementById('about-content').value;
+                
+                document.getElementById('about-title-display').textContent = title;
+                document.getElementById('about-subtitle-display').textContent = subtitle;
+                document.getElementById('about-content-title-display').textContent = contentTitle;
+                document.getElementById('about-content-display').innerHTML = content.replace(/\n/g, '<br>');
+                
+                // Nëse ka imazh të ri, përditësoje atë
+                const imageInput = document.getElementById('about-image');
+                if (imageInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('about-image-display').src = e.target.result;
+                    };
+                    reader.readAsDataURL(imageInput.files[0]);
+                }
+                
+                alert('Ndryshimet në seksionin Rreth Nesh u ruajtën me sukses!');
+            });
+            
+            // Shto foto të re në galeri
+            document.getElementById('add-gallery-item').addEventListener('click', function() {
+                const title = document.getElementById('gallery-title').value;
+                const description = document.getElementById('gallery-description').value;
+                const category = document.getElementById('gallery-category').value;
+                const imageInput = document.getElementById('gallery-image');
+                
+                if (!title || !description || imageInput.files.length === 0) {
+                    alert('Ju lutem plotësoni të gjitha fushat!');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    addGalleryItem(title, description, category, e.target.result);
+                    
+                    // Reset formën
+                    document.getElementById('gallery-title').value = '';
+                    document.getElementById('gallery-description').value = '';
+                    document.getElementById('gallery-image').value = '';
+                    document.getElementById('gallery-preview').style.display = 'none';
+                    
+                    alert('Fotoja u shtua me sukses në galeri!');
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            });
+            
+            // Shto shërbim të ri
+            document.getElementById('add-service').addEventListener('click', function() {
+                const icon = document.getElementById('service-icon').value;
+                const title = document.getElementById('service-title').value;
+                const description = document.getElementById('service-description').value;
+                
+                if (!icon || !title || !description) {
+                    alert('Ju lutem plotësoni të gjitha fushat!');
+                    return;
+                }
+                
+                addService(icon, title, description);
+                
+                // Reset formën
+                document.getElementById('service-icon').value = '';
+                document.getElementById('service-title').value = '';
+                document.getElementById('service-description').value = '';
+                
+                alert('Shërbimi u shtua me sukses!');
+            });
+            
+            // Ruaj ndryshimet në seksionin e Kontaktit
+            document.getElementById('save-contact').addEventListener('click', function() {
+                const address = document.getElementById('contact-address').value;
+                const phone = document.getElementById('contact-phone').value;
+                const email = document.getElementById('contact-email').value;
+                const hours = document.getElementById('contact-hours').value;
+                
+                document.getElementById('contact-address-display').textContent = address;
+                document.getElementById('contact-phone-display').textContent = phone;
+                document.getElementById('contact-email-display').textContent = email;
+                document.getElementById('contact-hours-display').innerHTML = hours.replace(/\n/g, '<br>');
+                
+                alert('Ndryshimet në seksionin e Kontaktit u ruajtën me sukses!');
+            });
+            
+            // Filtrimi i galerisë
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Hiq klasën active nga të gjitha butonat
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Shto klasën active në butonin e klikuar
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    const galleryItems = document.querySelectorAll('.gallery-item');
+                    
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Forma e kontaktit
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Faleminderit për mesazhin tuaj! Do t\'ju kontaktojmë së shpejti.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
